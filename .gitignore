@@ -1,0 +1,33 @@
+# Rust
+/target/
+Cargo.lock
+*.pdb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+PROJECT_INDEX.json
+.claude_index_metadata.json
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build artifacts
+/target/
+/dist/
+
+# Configuration
+config.json
+settings.json

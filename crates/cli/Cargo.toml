@@ -1,0 +1,39 @@
+[package]
+name = "claude-index-cli"
+version = "0.1.0"
+edition = "2021"
+description = "Command-line interface for the Claude Index project"
+authors = ["Your Name <your.email@example.com>"]
+
+[lib]
+name = "claude_index_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "claude-index"
+path = "src/main.rs"
+
+[dependencies]
+# CLI dependencies
+clap = { version = "4.4", features = ["derive", "env"] }
+colored = "2.1"
+indicatif = "0.17"
+dirs = "5.0"
+
+# Workspace dependencies
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+
+# Internal workspace crates
+index-core = { path = "../index-core" }
+# guardian = { path = "../guardian" }
+# claude-integration = { path = "../claude-integration" }
+
+# Additional CLI-specific dependencies
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+tempfile = "3.8"

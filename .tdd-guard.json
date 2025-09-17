@@ -1,0 +1,234 @@
+{
+  "reporter": "rust",
+  "language": "rust",
+  "projectType": "cargo",
+  "workspaceRoot": "./",
+  
+  "watchGlobs": [
+    "crates/*/src/**/*.rs",
+    "crates/*/tests/**/*.rs", 
+    "crates/*/benches/**/*.rs",
+    "tests/**/*.rs",
+    "benches/**/*.rs",
+    "Cargo.toml",
+    "crates/*/Cargo.toml",
+    "Cargo.lock"
+  ],
+  
+  "ignoreGlobs": [
+    "target/**/*",
+    "node_modules/**/*",
+    ".git/**/*",
+    "**/*.swp",
+    "**/*.tmp",
+    "**/.*",
+    "**/.DS_Store",
+    "**/Cargo.lock",
+    "**/*.orig",
+    "**/.cargo/**/*"
+  ],
+  
+  "rust": {
+    "cargoManifest": "./Cargo.toml",
+    "workspaceMode": true,
+    "profile": "dev",
+    "features": [],
+    "allFeatures": false,
+    "noDefaultFeatures": false,
+    "target": null,
+    "release": false,
+    "testOptions": {
+      "workspace": true,
+      "lib": false,
+      "bins": false,
+      "tests": false,
+      "benches": false,
+      "examples": false,
+      "doc": false,
+      "quiet": false,
+      "verbose": false,
+      "color": "auto",
+      "format": "pretty",
+      "showOutput": false,
+      "nocapture": false,
+      "exactMatch": false,
+      "includeIgnored": false,
+      "ignored": false,
+      "testThreads": null,
+      "seed": null,
+      "logLevel": null
+    },
+    "nextest": {
+      "enabled": true,
+      "profile": "default",
+      "workspace": true,
+      "partitions": null,
+      "retries": 0,
+      "failFast": false,
+      "noFailFast": false,
+      "statusLevel": "pass",
+      "finalStatusLevel": "flaky"
+    },
+    "clippy": {
+      "enabled": true,
+      "workspace": true,
+      "allTargets": true,
+      "allFeatures": true,
+      "fix": false,
+      "denyWarnings": false
+    },
+    "fmt": {
+      "enabled": true,
+      "workspace": true,
+      "check": false,
+      "edition": "2021"
+    }
+  },
+  
+  "commands": {
+    "test": "cargo nextest run --workspace",
+    "test-unit": "cargo test --workspace --lib",
+    "test-integration": "cargo test --workspace --test", 
+    "test-crate": "cargo nextest run -p",
+    "test-specific": "cargo nextest run --workspace --",
+    "test-fast": "cargo nextest run --workspace --no-capture",
+    "bench": "cargo bench --workspace",
+    "clippy": "cargo clippy --workspace --all-targets --all-features",
+    "clippy-fix": "cargo clippy --workspace --all-targets --all-features --fix",
+    "fmt": "cargo fmt --all",
+    "fmt-check": "cargo fmt --all -- --check",
+    "audit": "cargo audit",
+    "deny": "cargo deny check",
+    "check": "cargo check --workspace",
+    "build": "cargo build --workspace",
+    "build-release": "cargo build --workspace --release",
+    "clean": "cargo clean",
+    "doc": "cargo doc --workspace --no-deps",
+    "expand": "cargo expand"
+  },
+  
+  "testCommand": "cargo nextest run --workspace",
+  "buildCommand": "cargo check --workspace",
+  "lintCommand": "cargo clippy --workspace --all-targets --all-features",
+  "formatCommand": "cargo fmt --all",
+  
+  "linting": {
+    "enabled": true,
+    "runOnSave": true,
+    "runWithTests": true,
+    "fixOnSave": false,
+    "tools": ["clippy", "fmt"],
+    "failOnWarnings": false,
+    "failOnErrors": true
+  },
+  
+  "debounceMs": 250,
+  "clearOnRun": true,
+  "runOnStart": true,
+  "runLintOnStart": true,
+  "parallelRuns": 1,
+  "stopOnFailure": false,
+  
+  "fileFilters": {
+    "rust": {
+      "extensions": [".rs"],
+      "testCommand": "cargo nextest run --workspace",
+      "buildCommand": "cargo check --workspace",
+      "lintCommand": "cargo clippy --workspace --all-targets --all-features"
+    },
+    "cargo": {
+      "files": ["Cargo.toml"],
+      "testCommand": "cargo check --workspace && cargo nextest run --workspace",
+      "buildCommand": "cargo check --workspace"
+    },
+    "lock": {
+      "files": ["Cargo.lock"],
+      "testCommand": "cargo check --workspace",
+      "buildCommand": "cargo check --workspace"
+    }
+  },
+  
+  "hooks": {
+    "beforeRun": [
+      "echo '🔄 Running tests...'"
+    ],
+    "afterRun": [
+      "echo '✨ Test run complete'"
+    ],
+    "onSuccess": [
+      "echo '✅ All tests passed!'"
+    ],
+    "onFailure": [
+      "echo '❌ Tests failed - check output above'"
+    ],
+    "beforeBuild": [],
+    "afterBuild": [],
+    "beforeLint": [],
+    "afterLint": []
+  },
+  
+  "notifications": {
+    "enabled": true,
+    "onSuccess": "✅ Tests passed",
+    "onFailure": "❌ Tests failed",
+    "onBuildSuccess": "🔨 Build successful", 
+    "onBuildFailure": "💥 Build failed",
+    "onLintSuccess": "📝 Linting passed",
+    "onLintFailure": "⚠️ Linting issues found",
+    "sound": false,
+    "desktop": true
+  },
+  
+  "ui": {
+    "showProgress": true,
+    "showTimestamps": true,
+    "showFileChanges": true,
+    "showCommands": true,
+    "colorOutput": true,
+    "progressBar": true,
+    "spinner": true,
+    "compact": false,
+    "theme": "default"
+  },
+  
+  "performance": {
+    "maxConcurrentRuns": 1,
+    "timeoutMs": 60000,
+    "memoryLimitMB": 4096,
+    "cpuLimit": 80,
+    "diskIOLimit": null,
+    "cacheEnabled": true,
+    "incrementalCompilation": true
+  },
+  
+  "reporting": {
+    "enabled": true,
+    "format": "junit",
+    "outputPath": "./target/test-results",
+    "coverage": {
+      "enabled": false,
+      "tool": "tarpaulin",
+      "threshold": 80,
+      "outputFormat": "html"
+    },
+    "metrics": {
+      "enabled": true,
+      "collectTiming": true,
+      "collectMemory": true,
+      "collectCoverage": false
+    }
+  },
+  
+  "integration": {
+    "vscode": {
+      "enabled": true,
+      "problems": true,
+      "testExplorer": true
+    },
+    "rust-analyzer": {
+      "enabled": true,
+      "checkOnSave": false,
+      "cargoWatch": false
+    }
+  }
+}
